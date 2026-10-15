@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent IA Médical</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Use menu-container (not .container) to match the other inner pages -->
+    <div class="menu-container">
+        <header class="page-header">
+            <button onclick="goBack()" class="btn-back">← Retour</button>
+            <h1>🤖 Agent IA Médical</h1>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message-ai">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        Bonjour <strong>${currentUser?.full_name || ''}</strong> ! Je suis votre assistant médical virtuel. 
+                        Posez-moi vos questions sur vos symptômes, les spécialités médicales, ou comment prendre un rendez-vous.
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <input type="text" id="userInput" placeholder="Posez votre question médicale..."
+                       onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()" class="btn-send">Envoyer</button>
+            </div>
+        </div>
+
+        <div class="quick-questions">
+            <h3>Questions rapides :</h3>
+            <button onclick="askQuestion('Quels sont les symptômes du diabète ?')" class="btn-quick">
+                Symptômes du diabète
+            </button>
+            <button onclick="askQuestion('Comment prendre rendez-vous ?')" class="btn-quick">
+                Comment prendre RDV
+            </button>
+            <button onclick="askQuestion('Quelle spécialité pour des maux de tête ?')" class="btn-quick">
+                Maux de tête
+            </button>
+            <button onclick="askQuestion('Conseils pour une alimentation saine')" class="btn-quick">
+                Alimentation saine
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Inject user name into greeting once DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user) {
+                document.querySelector('.message-content strong').textContent = user.full_name;
+            }
+        });
+    </script>
+    <script src="ai-agent.js"></script>
+</body>
+</html>

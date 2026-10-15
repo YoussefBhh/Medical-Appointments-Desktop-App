@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="menu-container">
+        <header class="page-header">
+            <div style="display:flex;align-items:center;gap:15px;">
+                <button onclick="goBack()" class="btn-back">← Retour</button>
+                <h1>📊 Mon Dashboard</h1>
+            </div>
+            <div style="display:flex;align-items:center;">
+                <div style="position:relative;">
+                    <div class="notification-bell-dash" id="notifBell" onclick="toggleNotifications()">
+                        🔔
+                        <span class="notification-badge-dash" id="notifCount" style="display:none;">0</span>
+                    </div>
+                    <div class="notification-dropdown-dash" id="notificationDropdown">
+                        <div style="padding:12px 15px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;">
+                            <h3 style="margin:0;font-size:14px;">🔔 Notifications</h3>
+                            <button onclick="markAllRead(event)" style="font-size:11px;color:#667eea;background:none;border:none;cursor:pointer;">Tout lire</button>
+                        </div>
+                        <div id="notificationsList">
+                            <div style="padding:15px;text-align:center;color:#999;font-size:13px;">Aucune notification</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-cards">
+            <div class="stat-card">
+                <h3>Total RDV</h3>
+                <p id="totalAppointments">0</p>
+            </div>
+            <div class="stat-card" style="border-top: 3px solid #f0ad4e;">
+                <h3>En attente</h3>
+                <p id="pendingAppointments" style="color: #f0ad4e;">0</p>
+            </div>
+            <div class="stat-card" style="border-top: 3px solid #5cb85c;">
+                <h3>Acceptés</h3>
+                <p id="acceptedAppointments" style="color: #5cb85c;">0</p>
+            </div>
+            <div class="stat-card" style="border-top: 3px solid #d9534f;">
+                <h3>Refusés</h3>
+                <p id="rejectedAppointments" style="color: #d9534f;">0</p>
+            </div>
+        </div>
+
+        <h2 style="color:white; text-align:center; margin-bottom:20px;">Mes Rendez-vous</h2>
+        <div class="appointments-table-container">
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Heure</th>
+                        <th>Médecin</th>
+                        <th>Spécialité</th>
+                        <th>Statut</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentsList">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-notification"></div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Médecins</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="menu-container">
+        <header class="page-header">
+            <button onclick="goBack()" class="btn-back">← Retour</button>
+            <h1>👨‍⚕️ Nos Médecins</h1>
+        </header>
+
+        <div class="doctors-list" id="doctorsList">
+            <!-- Les médecins seront chargés ici -->
+        </div>
+
+        <!-- Modal pour prendre rendez-vous -->
+        <div id="appointmentModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2>Prendre un rendez-vous</h2>
+                <div id="doctorInfo"></div>
+
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="appointmentDate">Date</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointmentTime">Heure</label>
+                        <input type="time" id="appointmentTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes (optionnel)</label>
+                        <textarea id="notes" rows="3" placeholder="Décrivez vos symptômes..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Confirmer le rendez-vous</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="message" class="message" style="max-width:900px;margin:20px auto;"></div>
+    </div>
+
+    <script src="doctors.js"></script>
+</body>
+</html>

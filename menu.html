@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Principal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="menu-container">
+        <header>
+            <h1>🏥 Medical Appointments</h1>
+            <div class="user-info">
+                <div style="position:relative;">
+                    <div class="notification-bell-menu" id="notifBell" onclick="toggleNotifications()">
+                        🔔
+                        <span class="notification-badge-menu" id="notifCountMenu" style="display:none;">0</span>
+                    </div>
+                    <div class="notification-dropdown-menu" id="notificationDropdownMenu">
+                        <div style="padding:12px 15px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;">
+                            <h3 style="margin:0;font-size:14px;">🔔 Notifications</h3>
+                            <button onclick="markAllReadMenu(event)" style="font-size:11px;color:#667eea;background:none;border:none;cursor:pointer;">Tout lire</button>
+                        </div>
+                        <div id="notificationsListMenu">
+                            <div style="padding:15px;text-align:center;color:#999;font-size:13px;">Aucune notification</div>
+                        </div>
+                    </div>
+                </div>
+                <span id="userName">Utilisateur</span>
+                <button onclick="logout()" class="btn-logout">Déconnexion</button>
+            </div>
+        </header>
+        
+        <main class="menu-grid" id="menuGrid">
+            <div class="menu-card" onclick="navigateTo('doctors.html')">
+                <div class="card-icon">👨‍⚕️</div>
+                <h2>Liste des Médecins</h2>
+                <p>Consulter la liste des médecins disponibles et prendre un rendez-vous</p>
+            </div>
+            
+            <div class="menu-card" onclick="navigateTo('dashboard.html')">
+                <div class="card-icon">📊</div>
+                <h2>Mon Dashboard</h2>
+                <p>Voir vos rendez-vous passés et à venir</p>
+            </div>
+            
+            <div class="menu-card" onclick="navigateTo('ai-agent.html')">
+                <div class="card-icon">🤖</div>
+                <h2>Agent IA</h2>
+                <p>Obtenir de l'aide et des conseils médicaux</p>
+            </div>
+        </main>
+    </div>
+    
+    <div id="toast" class="toast-notification"></div>
+    
+    <script src="menu.js"></script>
+</body>
+</html>
